@@ -1,0 +1,294 @@
+    body {
+      background: url('assets/bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Tahoma', sans-serif;
+      margin: 0;
+      height: 100vh;
+    }
+
+    .desktop-icon {
+      position: absolute;
+      width: 80px;
+      text-align: center;
+      color: white;
+      text-shadow: 1px 1px 1px black;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .desktop-icon img {
+      width: 60px;
+      height: 60px;
+      display: block;
+      margin: 0 auto 5px auto;
+    }
+
+    .window {
+      position: absolute;
+      top: 100px;
+      left: 100px;
+      width: 700px;
+      background: white;
+      border: 2px solid #000;
+      box-shadow: 5px 5px 5px gray;
+      display: none;
+      z-index: 100;
+      will-change: opacity, transform;
+    }
+
+    body.loading {
+      cursor: progress !important;
+    }
+
+    .title-bar {
+      touch-action: none; /* lets a finger drag the window instead of scrolling the page */
+      background: rgb(0, 80, 160);
+      color: white;
+      padding: 5px 8px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: move;
+      user-select: none;
+    }
+
+    .title-bar button {
+      background: #FF3B3B;
+      color: white;
+      border: none;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+
+    .stage-buttons {
+      display: flex;
+      padding: 8px;
+      background: #ddd;
+      border-bottom: 1px solid #000;
+    }
+
+    .stage-buttons button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 6px;
+      border: 1px solid #000;
+      background: #f0f0f0;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .stage-buttons button.active {
+      background: white;
+      font-weight: bold;
+    }
+
+    .stage-content {
+      display: none;
+      padding: 20px;
+    }
+
+    .stage-content.active {
+      display: block;
+    }
+
+    textarea {
+      resize: vertical;
+      width: 90%;
+    }
+    
+
+    .lang-toggle {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 10000;
+      background: rgb(0, 80, 160);
+      color: white;
+      border: 2px solid #000;
+      box-shadow: 3px 3px 3px gray;
+      padding: 6px 14px;
+      font-family: 'Tahoma', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .lang-toggle:hover {
+      background: rgb(20, 110, 200);
+    }
+
+    .photo-upload {
+      margin: 8px 0;
+    }
+
+    .photo-btn {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 1px solid #000;
+      background: #f0f0f0;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .photo-btn:hover {
+      background: white;
+    }
+
+    .photo-preview {
+      margin-top: 8px;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .photo-preview img {
+      max-width: 200px;
+      max-height: 150px;
+      border: 1px solid #000;
+    }
+
+    .memory-photo {
+      display: block;
+      max-width: 250px;
+      margin: 4px 0 10px 10px;
+      border: 1px solid #000;
+    }
+
+    #memory-wall-window .stage-content {
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    /* ---------- Phone layout ---------- */
+    @media (max-width: 768px) {
+      body {
+        background-attachment: scroll;
+        min-height: 100vh;
+        height: auto;
+      }
+
+      /* Icons become a tidy grid instead of absolute positions */
+      .desktop {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px 4px;
+        padding: 64px 10px 20px;
+      }
+
+      .desktop-icon {
+        position: static !important;
+        width: auto;
+        font-size: 12px;
+      }
+
+      .desktop-icon img {
+        width: 56px;
+        height: 56px;
+      }
+
+      /* Windows are floating cards that fit the phone screen; drag them by the title bar */
+      .window {
+        position: fixed;
+        top: 70px;
+        left: 3vw;
+        width: 94vw !important;
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* Override the desktop starting spot written in index.html */
+      #memory-wall-window {
+        top: 70px !important;
+        left: 3vw !important;
+      }
+
+      /* Welcome popup stays a centered card */
+      #welcome-popup {
+        top: 50% !important;
+        left: 50% !important;
+        width: 88vw !important;
+        transform: translate(-50%, -50%) !important;
+      }
+
+      #welcome-popup img {
+        width: 100%;
+        height: auto;
+      }
+
+      .title-bar {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 10px 12px;
+        font-size: 16px;
+      }
+
+      .title-bar button {
+        padding: 6px 14px;
+        font-size: 16px;
+      }
+
+      .stage-buttons {
+        position: sticky;
+        top: 44px;
+        z-index: 1;
+        padding: 6px;
+      }
+
+      .stage-buttons button {
+        margin: 0 3px;
+        padding: 10px 2px;
+        font-size: 14px;
+      }
+
+      .stage-content {
+        padding: 16px;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .stage-content img,
+      .stage-content video {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .stage-content audio {
+        width: 100%;
+      }
+
+      textarea {
+        width: 100% !important;
+        box-sizing: border-box;
+        font-size: 16px; /* stops iPhone zooming in when typing */
+      }
+
+      .stage-content > button,
+      .photo-btn {
+        padding: 10px 18px;
+        font-size: 15px;
+      }
+
+      .photo-preview img {
+        max-width: 60vw;
+        width: auto;
+      }
+
+      .stage-content .memory-photo {
+        width: auto;
+        max-width: 90%;
+      }
+
+      #memory-wall-window .stage-content {
+        max-height: none;
+      }
+
+      .lang-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 8px 16px;
+        font-size: 15px;
+      }
+    }
